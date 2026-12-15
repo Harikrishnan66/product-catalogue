@@ -1,0 +1,19 @@
+/*
+ * Design tokens. The look and feel is expected to change when the creative work
+ * lands: re-skin the app by editing these variables (and app.css) only.
+ */
+:root {
+  --color-bg: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-text: #1b1d21;
+  --color-muted: #6b7280;
+  --color-border: #e3e5e8;
+  --color-primary: #2f5bea;
+  --color-primary-contrast: #ffffff;
+  --color-danger: #b42318;
+
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --radius: 10px;
+  --space: 1rem;
+  --container: 1100px;
+}

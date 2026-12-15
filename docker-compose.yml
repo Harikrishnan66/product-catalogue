@@ -1,0 +1,33 @@
+# Local environment: `docker compose up --build`
+#   Web app      http://localhost:8080
+#   Mailbox UI   http://localhost:8025   (Mailpit: catches all outgoing mail, nothing leaves your machine)
+services:
+  web:
+    build: ./frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Compose-specific wiring overrides whatever is in .env
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      TRUST_PROXY: "1"
+      # Defaults so the stack boots without a .env file
+      SALES_INBOX_EMAIL: ${SALES_INBOX_EMAIL:-sales@example.com}
+      FEATURED_PRODUCT_IDS: ${FEATURED_PRODUCT_IDS:-12,11,3,18,5}
+    ports:
+      - "4000:4000"
+    depends_on:
+      - mailpit
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"

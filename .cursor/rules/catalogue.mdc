@@ -1,0 +1,13 @@
+---
+description: Architecture and quality rules for the catalogue project
+alwaysApply: true
+---
+
+Follow `AGENTS.md` in the repository root. In short:
+
+- Keep backend layering (`http` -> `enquiries`/`domain` -> ports; adapters only in `infrastructure`, wired in `index.ts`).
+- Never call the Fake Store API from the client; never leak upstream shapes outside its adapter.
+- Validate all external input with zod; return errors as `{ error: { code, message } }`.
+- Add or update tests with every behaviour change and run `npm run typecheck && npm test` in `backend/` and `frontend/`.
+- No secrets in git; document config in `.env.example`.
+- Do not push to any remote without explicit instruction.
